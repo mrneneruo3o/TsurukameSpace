@@ -3,14 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// 目標のデータを管理する
+/// 大目標を管理する
 /// </summary>
-[CreateAssetMenu(menuName = "Game/Goal Data")]
+[CreateAssetMenu(menuName = "Game/Goal")]
 public class GoalData : ScriptableObject
 {
-    public string itemName;
-    public Sprite icon;
-    public Sprite detailImage;
-    [TextArea]
-    public string description;
+    public string id;
+    public string title;
 }

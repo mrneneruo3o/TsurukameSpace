@@ -1,21 +1,50 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
+using System.Text;
+using TMPro;
 using UnityEngine;
 
 public class GoalMenuManager : MonoBehaviour
 {
-    //�Z�[�u�}�l�[�W���[���Q�Ƃ���
+    //セーブマネージャーを参照する
     [SerializeField] private SaveManager saveManager;
+    //GoalGroupDataを参照する
+    [SerializeField] private GoalGroupData goalGroup;
+    //表示するテキスト
+    [SerializeField] private TMP_Text displayText;
 
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
-        
+        Refresh();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Refresh()
     {
-        
+        //ゴールグループの参照がないまたはセーブマネージャーの参照がないまたは表示するテキストがない
+        if (goalGroup == null || saveManager == null || displayText == null)
+        {
+            Debug.LogError("GoalMenuDisplay の参照が設定されていません。");
+            return;
+        }
+
+        //stringで文字列を編集するよりStringBuilderを使うと便利らしい
+        var text = new StringBuilder();
+        //小目標が存在するかどうか
+        bool allCompleted = goalGroup.subGoals.Count > 0;
+
+        //小目標の一つ一つに対して以下の処理を行う
+        foreach (GoalData goal in goalGroup.subGoals)
+        {
+            bool completed = saveManager.IsGoalCompleted(goal.id);
+
+            if (!completed)
+                allCompleted = false;
+
+            text.AppendLine($"{(completed ? "☒" : "□")} {goal.title}");
+        }
+
+        displayText.text =
+            $"{(allCompleted ? "☒" : "□")} {goalGroup.title}\n" +
+            text.ToString();
     }
 }

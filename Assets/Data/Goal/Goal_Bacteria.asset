@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c930884117ed1643bab7f04cb750113, type: 3}
+  m_Name: Goal_Bacteria
+  m_EditorClassIdentifier: 
+  id: photograph_gas_bacteria
+  title: "\u30AC\u30B9\u3092\u98DF\u3079\u308B\u7D30\u83CC\u7FA4\u3092\u64AE\u5F71\u3059\u308B"

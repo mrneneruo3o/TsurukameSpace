@@ -2048,6 +2048,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 413897580}
+  - component: {fileID: 413897581}
   m_Layer: 5
   m_Name: GoalMenuManager
   m_TagString: Untagged
@@ -2074,6 +2075,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &413897581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413897579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 592eba4b9bec55f46bfdc3e42bfd141c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  saveManager: {fileID: 482223511}
+  goalGroup: {fileID: 11400000, guid: ce333ebc0a9048248ae19e9ff69a46db, type: 2}
+  displayText: {fileID: 572432702}
 --- !u!1001 &415337274
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3337,7 +3353,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u25A1\u9B5A\u306E\u3088\u3046\u306A\u751F\u7269\u3000\n\u3000\u30AD\u30E9\u30AD\u30E9\u4F53\u8868\u304C\u5149\u308A\u3001\u5B87\u5B99\u7A7A\u9593\u3092\u6CF3\u3050\u3088\u3046\u306B\u79FB\u52D5\u3057\u3066\u3044\u308B"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9d0c69c3b37a58c4a951367140c2425e, type: 2}
   m_sharedMaterial: {fileID: -5565091605104714406, guid: 9d0c69c3b37a58c4a951367140c2425e,
