@@ -34,6 +34,14 @@ public class SaveManager : MonoBehaviour
             string json = File.ReadAllText(SavePath);
             //stringのjsonファイルをオブジェクトにして格納
             Data = JsonUtility.FromJson<SaveData>(json);
+
+
+            //テスト用
+            /*
+            Debug.Log($"読み込んだJSON: {json}");
+            Debug.Log($"Data が null: {Data == null}");
+            Debug.Log($"読み込んだ目標ID: {string.Join(", ", Data?.completedGoalIds ?? new List<string>())}");
+            */
         }
         else
         {
@@ -45,6 +53,8 @@ public class SaveManager : MonoBehaviour
         Data ??= new SaveData();
         Data.photographedSpeciesIds ??= new List<string>();
         Data.completedGoalIds ??= new List<string>();
+
+        //Debug.Log($"SaveManager.Load 完了。目標ID: {string.Join(", ", Data.completedGoalIds)}");
     }
 
     /// <summary>

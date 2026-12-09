@@ -10,8 +10,10 @@ public class GoalMenuManager : MonoBehaviour
     [SerializeField] private SaveManager saveManager;
     //GoalGroupDataを参照する
     [SerializeField] private GoalGroupData goalGroup;
-    //表示するテキスト
-    [SerializeField] private TMP_Text displayText;
+    //大目標を表示するテキスト
+    [SerializeField] private TMP_Text mainGoalText;
+    //小目標を表示するテキスト
+    [SerializeField] private TMP_Text subGoalsText;
 
     private void Start()
     {
@@ -20,10 +22,12 @@ public class GoalMenuManager : MonoBehaviour
 
     public void Refresh()
     {
+
         //ゴールグループの参照がないまたはセーブマネージャーの参照がないまたは表示するテキストがない
-        if (goalGroup == null || saveManager == null || displayText == null)
+        if (goalGroup == null || saveManager == null ||
+            mainGoalText == null || subGoalsText == null)
         {
-            Debug.LogError("GoalMenuDisplay の参照が設定されていません。");
+            Debug.LogError("GoalMenuManager の参照が設定されていません。");
             return;
         }
 
@@ -40,11 +44,18 @@ public class GoalMenuManager : MonoBehaviour
             if (!completed)
                 allCompleted = false;
 
-            text.AppendLine($"{(completed ? "☒" : "□")} {goal.title}");
+            text.AppendLine($"{(completed ? "★" : "□")} {goal.title}");
         }
 
-        displayText.text =
-            $"{(allCompleted ? "☒" : "□")} {goalGroup.title}\n" +
-            text.ToString();
+        mainGoalText.text =
+            $"{(allCompleted ? "★" : "□")} {goalGroup.title}";
+
+        subGoalsText.text = text.ToString();
+
+        Debug.Log(
+            $"表示先={subGoalsText.name}, " +
+            $"文字数={subGoalsText.text.Length}, " +
+            $"高さ={subGoalsText.rectTransform.rect.height}"
+        );
     }
 }
